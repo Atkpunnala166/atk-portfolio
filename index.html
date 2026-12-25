@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Avinash V (ATK) — Technician · Developer · Editor</title>
+<meta name="description" content="Clean, full-screen animated portfolio & link hub for Avinash V (ATK) — Technician, Developer & Editor.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050811;
+  --surface:#0c1324;
+  --surface2:#111c36;
+  --border:rgba(255,255,255,0.09);
+  --fg:#f8fafc;
+  --mut:#94a3b8;
+  --cyan:#38bdf8;
+  --indigo:#818cf8;
+  --mint:#34d399;
+  --grad:linear-gradient(135deg,#38bdf8 0%,#818cf8 52%,#34d399 100%);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font:400 15.5px/1.55 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.brand-title{
+  font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  letter-spacing:-0.03em;
+}
+a,button,input,textarea,select{color:inherit;font:inherit}
+a{text-decoration:none}
+button{background:none;border:none;cursor:pointer}
+
+/* ================= FULL-SCREEN GPU ANIMATED BACKGROUND ================= */
+.bg-stage{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#050811}
+.aurora{position:absolute;border-radius:50%;will-change:transform;pointer-events:none}
+.aur-1{
+  width:740px;height:740px;top:-200px;left:-140px;
+  background:radial-gradient(circle,rgba(56,189,248,0.20) 0%,rgba(56,189,248,0) 68%);
+  animation:drift1 18s ease-in-out infinite alternate;
+}
+.aur-2{
+  width:780px;height:780px;top:14%;right:-200px;
+  background:radial-gradient(circle,rgba(129,140,248,0.20) 0%,rgba(129,140,248,0) 68%);
+  animation:drift2 22s ease-in-out infinite alternate;
+}
+.aur-3{
+  width:680px;height:680px;bottom:-220px;left:28%;
+  background:radial-gradient(circle,rgba(52,211,153,0.14) 0%,rgba(52,211,153,0) 68%);
+  animation:drift3 20s ease-in-out infinite alternate;
+}
+@keyframes drift1{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(130px,80px,0) scale(1.14)}}
+@keyframes drift2{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-140px,100px,0) scale(1.12)}}
+@keyframes drift3{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(100px,-90px,0) scale(1.15)}}
+.bg-grid{
+  position:absolute;inset:-64px;
+  background-image:
+    linear-gradient(rgba(148,163,184,0.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,163,184,0.045) 1px,transparent 1px);
+  background-size:64px 64px;
+  animation:gridPan 20s linear infinite;
+  will-change:transform;
+}
+@keyframes gridPan{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(64px,64px,0)}}
+.bg-vignette{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 35%,rgba(5,8,17,0.88) 100%)}
+
+/* Keep mobile phones ultra-smooth */
+@media(max-width:768px){
+  .bg-grid{animation:none}
+  .aur-1,.aur-2,.aur-3{animation-duration:28s;opacity:.75}
+}
+
+/* Scroll Bar */
+#scrollBar{
+  position:fixed;top:0;left:0;right:0;height:3px;z-index:95;
+  background:var(--grad);transform-origin:left center;transform:scaleX(0);will-change:transform;
+}
+
+/* Navbar (Compact & Decent) */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:80;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px clamp(16px,4vw,48px);
+  background:rgba(5,8,17,0.9);
+  border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-dot{
+  width:32px;height:32px;border-radius:9px;
+  background:var(--grad);color:#040812;
+  display:grid;place-items:center;font-weight:800;font-size:12.5px;
+}
+.brand-title{font-weight:800;font-size:17px}
+.brand-sub{
+  font:600 11px 'JetBrains Mono',monospace;color:var(--cyan);
+  background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);
+  padding:2px 8px;border-radius:99px;
+}
+.nav-links{display:flex;align-items:center;gap:18px;font-size:13.5px;font-weight:500;color:var(--mut)}
+.nav-links a{transition:color .2s ease;padding:4px 2px}
+.nav-links a:hover{color:#fff}
+.admin-btn{
+  padding:7px 14px;border-radius:99px;
+  background:var(--surface2);border:1px solid rgba(56,189,248,0.42);
+  color:#fff;font-size:12.5px;font-weight:600;
+  transition:transform .2s ease,background .2s ease,border-color .2s ease;
+}
+.admin-btn:hover{background:rgba(56,189,248,0.2);border-color:var(--cyan);transform:translateY(-1px)}
+@media(max-width:740px){
+  .brand-sub{display:none}
+  .nav-links a.hide-xs{display:none}
+  .nav-links{gap:12px;font-size:13px}
+}
+
+/* Container & Tight Decent Spacing */
+.wrap{position:relative;z-index:2;max-width:1340px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+section{padding:52px 0}
+.sec-label{
+  display:inline-flex;align-items:center;gap:8px;
+  font:700 11.5px 'JetBrains Mono',monospace;color:var(--cyan);
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px;
+}
+.sec-title{font-size:clamp(28px,4vw,44px);font-weight:800;line-height:1.08;margin-bottom:8px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-desc{color:var(--mut);max-width:520px;font-size:14.5px}
+.sec-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.reveal{
+  opacity:0;transform:translate3d(0,18px,0);
+  transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1);
+}
+.reveal.in{opacity:1;transform:translate3d(0,0,0)}
+
+/* ================= FULL-SCREEN HERO WITH CENTERED STEADY AVATAR ================= */
+#hero{
+  position:relative;
+  z-index:2;
+  width:100%;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  padding:88px clamp(20px,5vw,76px) 36px;
+  overflow:hidden;
+}
+
+.bg-character-stage{
+  position:absolute;
+  left:50%;top:53%;
+  transform:translate3d(-50%,-50%,0);
+  width:min(720px,92vh);
+  aspect-ratio:1/1;
+  z-index:1;
+  pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+}
+.char-halo{
+  position:absolute;inset:12%;border-radius:50%;
+  background:radial-gradient(circle,rgba(56,189,248,0.18) 0%,rgba(129,140,248,0.09) 48%,transparent 72%);
+}
+.char-steady{position:relative;width:100%;height:100%}
+.char-img{position:relative;z-index:2;width:100%;height:100%;object-fit:contain;display:block}
+
+/* CALIBRATED EYE SOCKETS SITTING BEHIND REAL EYELASHES & LIDS */
+.eye-socket{
+  position:absolute;
+  z-index:1;
+  top:41.4%;
+  width:10.6%;
+  height:5.4%;
+  border-radius:24%;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 48% 58%,#cfc5bb 0%,#b4a599 54%,#7f6d62 100%);
+  box-shadow:inset 0 7px 10px rgba(22,10,5,0.68),inset 0 -3px 6px rgba(32,16,8,0.42);
+}
+.eye-left{left:36.0%}
+.eye-right{left:53.4%}
+.eye-iris{
+  position:absolute;
+  left:50%;top:50%;
+  width:59%;
+  aspect-ratio:1/1;
+  margin-left:-29.5%;
+  margin-top:-29.5%;
+  pointer-events:none;
+  transition:transform .06s linear;
+  will-change:transform;
+}
+.eye-iris img{width:100%;height:100%;display:block;object-fit:contain}
+.eye-lid{
+  position:absolute;inset:-2px;z-index:2;
+  background:linear-gradient(to bottom,#613d2e,#8c5a44);
+  transform-origin:top center;transform:scaleY(0);
+  animation:eyeBlink 4.8s ease-in-out infinite;
+  will-change:transform;
+}
+@keyframes eyeBlink{0%,92%,100%{transform:scaleY(0)}95.5%{transform:scaleY(1.08)}}
+
+/* Hero Foreground (Full-Screen Edge-to-Edge Balance) */
+.hero-foreground{
+  position:relative;z-index:3;
+  width:100%;
+  display:grid;
+  grid-template-columns:1.05fr minmax(280px,480px) 0.8fr;
+  align-items:center;
+  gap:24px;
+}
+.hero-left{display:flex;flex-direction:column;align-items:flex-start}
+.status-badge{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;
+  background:rgba(12,19,36,0.88);border:1px solid var(--border);
+  font:600 12px 'JetBrains Mono',monospace;color:var(--mut);margin-bottom:16px;
+}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--mint);animation:dotPulse 2s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.45}}
+.hero-h1{font-size:clamp(54px,6.8vw,100px);font-weight:800;line-height:1.0;margin-bottom:8px;text-shadow:0 10px 32px rgba(5,8,17,0.85)}
+.hero-nick{font-size:clamp(24px,2.8vw,36px);font-weight:700;color:var(--mut);margin-bottom:20px}
+
+.roles-stack{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.role-chip{
+  display:inline-flex;align-items:center;gap:8px;padding:9px 17px;border-radius:14px;
+  background:rgba(12,19,36,0.92);border:1px solid rgba(255,255,255,0.16);
+  font-weight:700;font-size:15px;color:#fff;
+  animation:roleWave 3.6s ease-in-out infinite;
+  will-change:transform;
+}
+.role-chip .r-dot{width:8px;height:8px;border-radius:50%;background:var(--rc,var(--cyan))}
+.role-chip.r1{--rc:#38bdf8;animation-delay:0s;border-color:rgba(56,189,248,0.45)}
+.role-chip.r2{--rc:#818cf8;animation-delay:0.55s;border-color:rgba(129,140,248,0.45)}
+.role-chip.r3{--rc:#34d399;animation-delay:1.1s;border-color:rgba(52,211,153,0.45)}
+@keyframes roleWave{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-5px,0)}}
+
+.hero-sub{color:var(--mut);font-size:clamp(15.5px,1.15vw,18px);max-width:470px;margin-bottom:26px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 26px;border-radius:99px;font-weight:600;font-size:15px;
+  transition:transform .2s cubic-bezier(.22,1,.36,1),background .2s ease,border-color .2s ease;
+  will-change:transform;
+}
+.btn:hover{transform:translate3d(0,-2px,0)}
+.btn-primary{background:var(--grad);color:#040812;font-weight:700}
+.btn-secondary{background:rgba(12,19,36,0.9);border:1px solid var(--border);color:#fff}
+.btn-secondary:hover{border-color:var(--cyan);background:var(--surface2)}
+
+.hero-right{display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.eye-hint-pill{
+  padding:13px 18px;border-radius:16px;
+  background:rgba(12,19,36,0.88);border:1px solid var(--border);
+  font-size:13.5px;color:var(--mut);max-width:265px;text-align:right;
+}
+.eye-hint-pill strong{display:block;color:#fff;margin-bottom:3px;font-size:14px}
+.hero-quick-stats{display:flex;gap:12px}
+.hq-stat{
+  background:rgba(12,19,36,0.88);border:1px solid var(--border);
+  border-radius:16px;padding:14px 20px;text-align:center;min-width:120px;
+}
+.hq-stat b{font-size:28px;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hq-stat span{font-size:12px;color:var(--mut)}
+
+/* Smooth Full-Screen Mobile Layout */
+@media(max-width:980px){
+  #hero{min-height:100svh;padding:78px 18px 34px;display:flex;flex-direction:column;justify-content:center}
+  .bg-character-stage{
+    position:relative;left:auto;top:auto;transform:none;
+    width:min(340px,80vw);margin:0 auto 6px;
+  }
+  .hero-foreground{grid-template-columns:1fr;text-align:center;gap:18px}
+  .hero-left,.hero-right{align-items:center}
+  .roles-stack,.hero-actions,.hero-quick-stats{justify-content:center}
+  .hero-sub{margin-left:auto;margin-right:auto;margin-bottom:20px}
+  .hero-spacer,.eye-hint-pill{display:none}
+  section{padding:42px 0}
+}
+@media(max-width:480px){
+  .hero-h1{font-size:clamp(42px,11.5vw,56px)}
+  .hero-actions{width:100%}
+  .hero-actions .btn{flex:1;min-width:135px;padding:12px 16px;font-size:14px}
+  .role-chip{padding:7px 12px;font-size:13px}
+}
+
+/* ================= 2ND SECTION: PREMIUM LINK HUB ================= */
+.hub-toolbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:12px 14px;border-radius:16px;
+  background:rgba(12,19,36,0.9);border:1px solid var(--border);
+  margin-bottom:14px;
+}
+.hub-search{
+  flex:1;min-width:180px;display:flex;align-items:center;gap:8px;
+  background:#050811;border:1px solid var(--border);border-radius:10px;padding:7px 11px;
+}
+.hub-search input{width:100%;background:none;border:none;outline:none;font-size:13.5px;color:#fff}
+.hub-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hub-select{
+  padding:7px 11px;border-radius:10px;border:1px solid var(--border);
+  background:#050811;color:#fff;font-size:12.5px;font-weight:500;outline:none;
+}
+.filter-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+.f-btn{
+  padding:6px 13px;border-radius:99px;font-size:12px;font-weight:600;
+  background:var(--surface);border:1px solid var(--border);color:var(--mut);
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+}
+.f-btn:hover,.f-btn.active{background:var(--cyan);color:#040812;border-color:var(--cyan)}
+
+.work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.work-grid.list-mode{grid-template-columns:1fr}
+.link-card{
+  position:relative;overflow:hidden;border-radius:18px;
+  background:rgba(12,19,36,0.92);border:1px solid var(--border);
+  padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .2s ease,background .2s ease;
+  will-change:transform;
+}
+.link-card:hover{transform:translate3d(0,-3px,0);border-color:var(--cyan);background:var(--surface2)}
+.link-card.featured{border-color:rgba(52,211,153,0.45)}
+.link-accent{position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent,var(--grad))}
+.link-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.link-id{display:flex;align-items:center;gap:11px;min-width:0}
+.link-ico{
+  width:40px;height:40px;border-radius:11px;flex-shrink:0;
+  background:#050811;border:1px solid var(--border);
+  display:grid;place-items:center;font-size:17px;overflow:hidden;
+}
+.link-ico img{width:22px;height:22px;object-fit:contain}
+.link-title-wrap{min-width:0}
+.link-title-wrap h3{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link-domain{font:500 11.5px 'JetBrains Mono',monospace;color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link-pin{
+  font:700 10px 'JetBrains Mono',monospace;padding:3px 8px;border-radius:99px;
+  background:rgba(52,211,153,0.14);color:var(--mint);border:1px solid rgba(52,211,153,0.35);flex-shrink:0;
+}
+.link-desc{color:var(--mut);font-size:13.5px;line-height:1.45}
+.link-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--border)}
+.link-tags{display:flex;flex-wrap:wrap;gap:5px}
+.link-tags span{font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,0.06);color:#cbd5e1}
+.link-btns{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.lc-btn{
+  padding:6px 11px;border-radius:9px;font-size:12px;font-weight:600;
+  background:#050811;border:1px solid var(--border);color:#fff;transition:.15s;
+}
+.lc-btn:hover{border-color:var(--cyan)}
+.lc-btn.go{background:var(--grad);color:#040812;border:none;font-weight:700}
+
+.work-grid.list-mode .link-card{flex-direction:row;flex-wrap:wrap;align-items:center;padding:14px 18px}
+.work-grid.list-mode .link-desc{flex:1;min-width:190px}
+.work-grid.list-mode .link-foot{border-top:none;padding-top:0}
+
+.hub-empty{
+  grid-column:1 / -1;text-align:center;padding:36px 20px;border-radius:20px;
+  background:rgba(12,19,36,0.75);border:1.5px dashed rgba(56,189,248,0.28);
+}
+.hub-empty h3{font-size:21px;margin-bottom:6px}
+.hub-empty p{color:var(--mut);font-size:14px;max-width:440px;margin:0 auto 16px}
+
+/* ================= 3RD SECTION: COMPACT REAL APP LOGOS ================= */
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
+.sw-tile{
+  background:rgba(12,19,36,0.9);border:1px solid var(--border);border-radius:16px;
+  padding:12px 14px;display:flex;align-items:center;gap:11px;
+  transition:transform .22s cubic-bezier(.22,1,.36,1),border-color .2s ease,background .2s ease;
+  will-change:transform;
+}
+.sw-tile:hover{transform:translate3d(0,-3px,0) scale(1.02);border-color:var(--sw-col,var(--cyan));background:var(--surface2)}
+.sw-icon-img{
+  width:40px;height:40px;border-radius:10px;flex-shrink:0;object-fit:cover;
+  border:1px solid rgba(255,255,255,0.14);
+  transition:transform .22s cubic-bezier(.22,1,.36,1);
+}
+.sw-tile:hover .sw-icon-img{transform:scale(1.1) rotate(-4deg)}
+.sw-info h4{font-size:14px;font-weight:700;margin-bottom:1px}
+.sw-info p{font-size:11.5px;color:var(--mut);line-height:1.28}
+
+@media(max-width:560px){
+  .sw-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .sw-tile{padding:10px;gap:9px}
+  .sw-icon-img{width:34px;height:34px;border-radius:9px}
+  .sw-info h4{font-size:13px}
+  .sw-info p{font-size:10.5px}
+}
+
+/* Smooth Classic Logo Marquee */
+.logo-marquee{
+  position:relative;z-index:2;overflow:hidden;
+  border-block:1px solid var(--border);
+  background:rgba(12,19,36,0.72);
+  padding:11px 0;
+}
+.logo-track{display:flex;gap:12px;width:max-content;animation:marqueeGlide 28s linear infinite;will-change:transform}
+.logo-marquee:hover .logo-track{animation-play-state:paused}
+@keyframes marqueeGlide{to{transform:translate3d(-50%,0,0)}}
+.mq-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:99px;
+  background:var(--surface);border:1px solid var(--border);font-weight:600;font-size:13px;white-space:nowrap;
+}
+.mq-pill img{width:20px;height:20px;border-radius:5px;object-fit:cover}
+
+/* CONTACT & FOOTER */
+#contact{text-align:center}
+.contact-box{
+  background:linear-gradient(155deg,#101933 0%,#080d1b 100%);
+  border:1px solid var(--border);border-radius:24px;
+  padding:clamp(26px,4vw,44px) 20px;
+}
+.contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;color:var(--mut);font-size:14.5px;margin:14px 0 20px}
+.contact-links a:hover{color:var(--cyan)}
+.soc-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+footer{
+  position:relative;z-index:2;border-top:1px solid var(--border);
+  padding:20px clamp(16px,4vw,48px);
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;
+  font-size:12.5px;color:var(--mut);
+}
+.footer-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+footer a,footer button{color:var(--cyan);font-weight:600}
+footer a:hover,footer button:hover{text-decoration:underline}
+
+/* ADMIN PORTAL */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:140;background:rgba(4,7,15,0.88);
+  display:none;align-items:center;justify-content:center;padding:14px;
+}
+.modal-backdrop.open{display:flex}
+.admin-box{
+  width:min(1000px,100%);max-height:92svh;overflow-y:auto;
+  background:#0b1120;border:1px solid rgba(255,255,255,0.16);border-radius:22px;
+  box-shadow:0 30px 90px rgba(0,0,0,0.75);padding:clamp(16px,3vw,26px);
+}
+.admin-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:18px}
+.admin-head h3{font-size:22px;font-weight:800}
+.admin-head h3 span{color:var(--cyan)}
+.close-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;font-weight:700}
+.close-btn:hover{background:rgba(56,189,248,0.2);border-color:var(--cyan)}
+.login-card{max-width:380px;margin:16px auto;text-align:center}
+.login-card p{color:var(--mut);font-size:13.5px;margin:8px 0 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab-btn{padding:7px 14px;border-radius:99px;border:1px solid var(--border);font-size:12.5px;font-weight:600;color:var(--mut);background:var(--surface)}
+.tab-btn.active{background:var(--cyan);color:#040812;border-color:var(--cyan)}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+.admin-split{display:grid;grid-template-columns:1.25fr 0.75fr;gap:20px;align-items:start}
+@media(max-width:860px){.admin-split{grid-template-columns:1fr}}
+.preview-panel{background:#050811;border:1px solid var(--border);border-radius:16px;padding:14px}
+.preview-label{font:700 11px 'JetBrains Mono',monospace;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px}
+.field{display:flex;flex-direction:column;gap:5px;text-align:left}
+.field label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.field input,.field textarea,.field select{
+  width:100%;padding:9px 11px;border-radius:10px;border:1px solid var(--border);
+  background:#050811;color:#fff;font-size:13.5px;outline:none;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--cyan)}
+.field textarea{min-height:70px;resize:vertical}
+.admin-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.abtn{padding:9px 15px;border-radius:10px;font-size:12.5px;font-weight:600;border:1px solid var(--border);transition:transform .15s ease}
+.abtn:hover{transform:translateY(-1px)}
+.abtn.pri{background:var(--grad);color:#040812;border:none;font-weight:700}
+.abtn.sec{background:var(--surface2);color:#fff}
+.abtn.ok{background:#10b981;color:#04120c;border:none;font-weight:700}
+.abtn.del{background:rgba(239,68,68,0.18);color:#fca5a5;border-color:rgba(239,68,68,0.35)}
+.list-items{display:grid;gap:8px;margin-top:16px}
+.list-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--surface);border:1px solid var(--border)}
+.list-row strong{display:block;font-size:14px}
+.list-row small{color:var(--mut);font-size:12px;word-break:break-all}
+.row-btns{display:flex;flex-wrap:wrap;gap:6px}
+.err-msg{color:#fb7185;font-size:12.5px;font-weight:600;margin-top:8px;min-height:18px}
+.toast{
+  position:fixed;bottom:20px;right:20px;z-index:200;padding:11px 17px;border-radius:12px;
+  background:#10b981;color:#04120c;font-weight:700;font-size:13.5px;box-shadow:0 16px 40px rgba(0,0,0,0.45);display:none;
+}
+.toast.show{display:block}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+
+<div class="bg-stage" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="aurora aur-1"></div>
+  <div class="aurora aur-2"></div>
+  <div class="aurora aur-3"></div>
+  <div class="bg-vignette"></div>
+</div>
+
+<div id="scrollBar"></div>
+
+<nav>
+  <a class="brand" href="#hero">
+    <span class="brand-dot" id="navDot">ATK</span>
+    <span class="brand-title" id="navName">Avinash V</span>
+    <span class="brand-sub" id="navRoles">Tech · Dev · Edit</span>
+  </a>
+  <div class="nav-links">
+    <a href="#work">Links</a>
+    <a href="#software">Apps</a>
+    <a class="hide-xs" href="#contact">Contact</a>
+    <button type="button" class="admin-btn" id="openAdminBtn">Admin</button>
+  </div>
+</nav>
+
+<!-- FULL-SCREEN HERO (OUTSIDE .wrap SO IT SPANS 100% WIDTH) -->
+<section id="hero">
+    <div class="bg-character-stage" id="charStage">
+      <div class="char-halo"></div>
+      <div class="char-steady">
+        <div class="eye-socket eye-left">
+          <div class="eye-iris" id="irisLeft"><img src="./iris-left.png" alt=""></div>
+          <div class="eye-lid"></div>
+        </div>
+        <div class="eye-socket eye-right">
+          <div class="eye-iris" id="irisRight"><img src="./iris-right.png" alt=""></div>
+          <div class="eye-lid"></div>
+        </div>
+        <img src="./atk-memoji.png" alt="Avinash V (ATK) Likeness Avatar" class="char-img">
+      </div>
+    </div>
+
+    <div class="hero-foreground">
+      <div class="hero-left">
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span id="heroLoc">PUNALUR, KOLLAM, KERALA</span>
+        </div>
+        <h1 class="hero-h1" id="heroName">Avinash V</h1>
+        <div class="hero-nick" id="heroNick">Known as <span class="grad-text">ATK</span></div>
+
+        <div class="roles-stack">
+          <div class="role-chip r1"><span class="r-dot"></span>Technician</div>
+          <div class="role-chip r2"><span class="r-dot"></span>Developer</div>
+          <div class="role-chip r3"><span class="r-dot"></span>Editor</div>
+        </div>
+
+        <p class="hero-sub" id="heroSub">
+          Technician, Developer &amp; Editor — repairing hardware, building websites &amp; tools, and crafting clean visual edits.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">Open Link Hub</a>
+          <button type="button" class="btn btn-secondary" id="heroAdminBtn">+ Add Link</button>
+        </div>
+      </div>
+
+      <div class="hero-spacer" aria-hidden="true"></div>
+
+      <div class="hero-right">
+        <div class="eye-hint-pill">
+          <strong>Live Eye Tracking</strong>
+          Move your mouse — only his eyes follow you!
+        </div>
+        <div class="hero-quick-stats">
+          <div class="hq-stat"><b id="linkCount">0</b><span>Saved Links</span></div>
+          <div class="hq-stat"><b id="toolCount">11</b><span>Core Apps</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<div class="logo-marquee">
+  <div class="logo-track" id="logoMarqueeTrack"></div>
+</div>
+
+<main class="wrap">
+  <!-- 2ND PAGE: PREMIUM LINK HUB -->
+  <section id="work" class="reveal">
+    <div class="sec-top">
+      <div>
+        <div class="sec-label">01 / Premium Link Hub</div>
+        <h2 class="sec-title">Links <span class="grad-text">&amp; Sites.</span></h2>
+        <p class="sec-desc">Sort, search, pin, and organize your websites and project links cleanly.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="quickAddBtn">+ Add New Link</button>
+    </div>
+
+    <div class="hub-toolbar">
+      <div class="hub-search">
+        <span style="color:var(--mut)">⌕</span>
+        <input type="text" id="hubSearchInput" placeholder="Search links, domains, or tags...">
+      </div>
+      <div class="hub-controls">
+        <select class="hub-select" id="hubSortSelect" aria-label="Sort links">
+          <option value="custom">Sort: Custom / Pinned</option>
+          <option value="newest">Sort: Newest Added</option>
+          <option value="az">Sort: A → Z</option>
+          <option value="category">Sort: Category</option>
+        </select>
+        <select class="hub-select" id="hubViewSelect" aria-label="Layout view">
+          <option value="grid">View: Cards</option>
+          <option value="list">View: List</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filter-row" id="workFilterBar">
+      <button type="button" class="f-btn active" data-wcat="all">All</button>
+      <button type="button" class="f-btn" data-wcat="Website">Websites</button>
+      <button type="button" class="f-btn" data-wcat="App">Apps &amp; Tools</button>
+      <button type="button" class="f-btn" data-wcat="Media">Video &amp; Design</button>
+      <button type="button" class="f-btn" data-wcat="Pinned">★ Pinned</button>
+    </div>
+
+    <div class="work-grid" id="workGrid"></div>
+  </section>
+
+  <!-- 3RD SECTION: 11 REAL CLASSIC APP LOGOS -->
+  <section id="software" class="reveal">
+    <div class="sec-top">
+      <div>
+        <div class="sec-label">02 / Editing &amp; Design Stack</div>
+        <h2 class="sec-title">My <span class="grad-text">11 Apps.</span></h2>
+        <p class="sec-desc">The exact editing, motion, color, and design apps I use.</p>
+      </div>
+      <div class="filter-row" id="swFilterBar">
+        <button type="button" class="f-btn active" data-swcat="all">All (11)</button>
+        <button type="button" class="f-btn" data-swcat="Video">Video &amp; Motion</button>
+        <button type="button" class="f-btn" data-swcat="Design">Photo &amp; Design</button>
+      </div>
+    </div>
+    <div class="sw-grid" id="swGrid"></div>
+  </section>
+
+  <!-- 4TH SECTION: CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="contact-box">
+      <div class="sec-label" style="justify-content:center">03 / Connect</div>
+      <h2 class="sec-title">Get in <span class="grad-text">touch.</span></h2>
+      <div class="contact-links" id="directContact"></div>
+      <div class="soc-row" id="socialButtons"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span id="footerText">© 2026 Avinash V (ATK) · Technician · Developer · Editor · Punalur, Kerala</span>
+  <div class="footer-actions">
+    <a href="./privacy.html">Privacy Policy</a>
+    <button type="button" id="footerAdminBtn">Admin Portal (Manage Links)</button>
+  </div>
+</footer>
+
+<!-- PREMIUM ADMIN PORTAL -->
+<div class="modal-backdrop" id="adminModal" aria-hidden="true">
+  <div class="admin-box">
+    <div class="admin-head">
+      <h3>ATK <span>Link Studio &amp; Admin</span></h3>
+      <button type="button" class="close-btn" id="closeAdminBtn" aria-label="Close Admin">✕</button>
+    </div>
+
+    <div id="adminLoginView" class="login-card">
+      <p>Enter your Admin Password to add, sort, and manage your website links and profile.</p>
+      <div class="field">
+        <label for="adminPassInput">Admin Password</label>
+        <input type="password" id="adminPassInput" placeholder="Enter password..." autocomplete="current-password">
+      </div>
+      <div class="err-msg" id="loginErr"></div>
+      <div class="admin-actions" style="justify-content:center">
+        <button type="button" class="abtn pri" id="loginSubmitBtn">Unlock Link Studio</button>
+      </div>
+      <p style="font-size:12px;margin-top:12px;opacity:.7">Default password: <code>Atkpunnala166</code></p>
+    </div>
+
+    <div id="adminDashView" style="display:none">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="links">Premium Link Builder</button>
+        <button type="button" class="tab-btn" data-tab="profile">Profile &amp; Settings</button>
+        <button type="button" class="tab-btn" data-tab="backup">Host &amp; Backup</button>
+      </div>
+
+      <div class="tab-pane active" id="tab-links">
+        <div class="admin-split">
+          <form id="linkForm">
+            <input type="hidden" id="editLinkId">
+            <div class="form-grid">
+              <div class="field"><label for="linkTitle">Link Title</label><input type="text" id="linkTitle" placeholder="e.g. My Billing Web App" required></div>
+              <div class="field"><label for="linkUrl">Destination URL</label><input type="url" id="linkUrl" placeholder="https://example.com" required></div>
+              <div class="field">
+                <label for="linkCat">Category</label>
+                <select id="linkCat">
+                  <option value="Website">Website</option>
+                  <option value="App">Apps &amp; Tools</option>
+                  <option value="Media">Video &amp; Design</option>
+                </select>
+              </div>
+              <div class="field"><label for="linkIcon">Icon Emoji (or blank for site favicon)</label><input type="text" id="linkIcon" placeholder="🌐 or 🚀 or leave blank"></div>
+              <div class="field"><label for="linkTools">Tags (comma-separated)</label><input type="text" id="linkTools" placeholder="Live, Web App, POS"></div>
+              <div class="field">
+                <label for="linkAccent">Top Accent</label>
+                <select id="linkAccent">
+                  <option value="linear-gradient(90deg,#38bdf8,#818cf8)">Cyan → Indigo</option>
+                  <option value="linear-gradient(90deg,#34d399,#38bdf8)">Mint → Cyan</option>
+                  <option value="linear-gradient(90deg,#f97316,#ec4899)">Orange → Pink</option>
+                  <option value="linear-gradient(90deg,#a855f7,#38bdf8)">Violet → Cyan</option>
+                </select>
+              </div>
+            </div>
+            <div class="field" style="margin-bottom:10px">
+              <label for="linkDesc">Description</label>
+              <input type="text" id="linkDesc" placeholder="Short description of this website or link..." required>
+            </div>
+            <label style="display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;margin-bottom:10px;cursor:pointer">
+              <input type="checkbox" id="linkPinned" style="width:16px;height:16px"> Pin this link to top (Featured ★)
+            </label>
+            <div class="admin-actions">
+              <button type="submit" class="abtn pri" id="saveLinkBtn">+ Publish Link</button>
+              <button type="button" class="abtn sec" id="cancelEditLinkBtn" style="display:none">Cancel Edit</button>
+            </div>
+          </form>
+
+          <div class="preview-panel">
+            <div class="preview-label">Live Card Preview</div>
+            <div id="liveLinkPreview"></div>
+          </div>
+        </div>
+
+        <div class="admin-actions" style="margin-top:18px;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:14px">
+          <strong style="font-size:14px">Saved Links (<span id="adminLinksCount">0</span>)</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="abtn sec" id="sortAzBtn">Sort A → Z</button>
+            <button type="button" class="abtn sec" id="sortPinBtn">Pinned First</button>
+          </div>
+        </div>
+        <div class="list-items" id="adminLinksList"></div>
+      </div>
+
+      <div class="tab-pane" id="tab-profile">
+        <form id="profileForm">
+          <div class="form-grid">
+            <div class="field"><label for="profName">Full Name</label><input type="text" id="profName" required></div>
+            <div class="field"><label for="profNick">Nickname</label><input type="text" id="profNick" required></div>
+            <div class="field"><label for="profRoles">Roles Line</label><input type="text" id="profRoles" required></div>
+            <div class="field"><label for="profLoc">Location</label><input type="text" id="profLoc" required></div>
+            <div class="field"><label for="profEmail">Email</label><input type="email" id="profEmail" required></div>
+            <div class="field"><label for="profPhone">Phone / WhatsApp</label><input type="text" id="profPhone" required></div>
+            <div class="field"><label for="profPass">Admin Password</label><input type="text" id="profPass" required></div>
+          </div>
+          <div class="field" style="margin-bottom:10px"><label for="profSub">Hero Subtitle</label><textarea id="profSub"></textarea></div>
+          <button type="submit" class="abtn pri">Save Profile</button>
+        </form>
+      </div>
+
+      <div class="tab-pane" id="tab-backup">
+        <p style="color:var(--mut);font-size:13.5px;margin-bottom:14px">
+          Your links save automatically in this browser. Click <strong>Download Updated index.html</strong> to export a ready-to-host HTML file with all your links baked in (keep <code>atk-memoji.png</code> and the <code>logos/</code> folder alongside it when hosting).
+        </p>
+        <div class="admin-actions">
+          <button type="button" class="abtn ok" id="exportHtmlBtn">Download Updated index.html</button>
+          <button type="button" class="abtn sec" id="exportJsonBtn">Export JSON Backup</button>
+          <button type="button" class="abtn sec" id="importJsonBtn">Import JSON Backup</button>
+          <button type="button" class="abtn del" id="resetDataBtn">Clear All Links &amp; Reset</button>
+        </div>
+        <input type="file" id="importFileInput" accept="application/json" style="display:none">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Saved!</div>
+
+<script id="atk-seed" type="application/json">
+{
+  "password": "Atkpunnala166",
+  "profile": {
+    "name": "Avinash V",
+    "nickname": "ATK",
+    "roles": "Technician · Developer · Editor",
+    "location": "Punalur, Kollam, Kerala",
+    "email": "avinashvinod408@gmail.com",
+    "phone": "+91 7356501859",
+    "heroSub": "Technician, Developer & Editor — repairing hardware, building websites & tools, and crafting clean visual edits."
+  },
+  "links": [],
+  "software": [
+    { "id": "sw-1", "key": "capcut", "name": "CapCut", "role": "Velocity & Reels", "category": "Video", "color": "#22d3ee" },
+    { "id": "sw-2", "key": "vn", "name": "VN Editor", "role": "Mobile Timeline Cuts", "category": "Video", "color": "#38bdf8" },
+    { "id": "sw-3", "key": "canva", "name": "Canva", "role": "Thumbnails & Layouts", "category": "Design", "color": "#06b6d4" },
+    { "id": "sw-4", "key": "alight", "name": "Alight Motion", "role": "Motion & VFX", "category": "Video", "color": "#34d399" },
+    { "id": "sw-5", "key": "photoshop", "name": "Photoshop", "role": "Posters & Retouch", "category": "Design", "color": "#31a8ff" },
+    { "id": "sw-6", "key": "lightroom", "name": "Lightroom", "role": "Color & Presets", "category": "Design", "color": "#60a5fa" },
+    { "id": "sw-7", "key": "picsart", "name": "PicsArt", "role": "Creative Cutouts", "category": "Design", "color": "#e879f9" },
+    { "id": "sw-8", "key": "pixellab", "name": "PixelLab", "role": "3D Text & Posters", "category": "Design", "color": "#fbbf24" },
+    { "id": "sw-9", "key": "inshot", "name": "InShot", "role": "Quick Social Cuts", "category": "Video", "color": "#fb7185" },
+    { "id": "sw-10", "key": "express", "name": "Adobe Express", "role": "Fast Graphics", "category": "Design", "color": "#818cf8" },
+    { "id": "sw-11", "key": "davinci", "name": "DaVinci Resolve", "role": "Pro Color & Grading", "category": "Video", "color": "#f97316" }
+  ]
+}
+</script>
+
+<script>
+(function(){
+var STORAGE_KEY="atk_portfolio_apple_v7";
+var fine=matchMedia("(hover:hover)").matches;
+
+function safeUrl(u){
+  if(!u) return "#";
+  var s=String(u).trim();
+  if(/^https?:\/\//i.test(s)||/^mailto:/i.test(s)||/^tel:/i.test(s)||s.charAt(0)==="#") return s;
+  return "https://"+s;
+}
+
+function getDomain(u){
+  try{ return new URL(safeUrl(u)).hostname.replace(/^www\./,""); }
+  catch(e){ return u || "link"; }
+}
+
+function getSeed(){
+  try{ return JSON.parse(document.getElementById("atk-seed").textContent); }
+  catch(e){ return {password:"Atkpunnala166",profile:{},links:[],software:[]}; }
+}
+
+function loadState(){
+  var seed=getSeed();
+  try{
+    var raw=localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      var parsed=JSON.parse(raw);
+      return {
+        password: parsed.password || seed.password,
+        profile: Object.assign({}, seed.profile, parsed.profile || {}),
+        links: Array.isArray(parsed.links) ? parsed.links : seed.links,
+        software: seed.software
+      };
+    }
+  }catch(e){}
+  return seed;
+}
+
+var state=loadState();
+var currentWorkFilter="all";
+var currentSwFilter="all";
+var searchTerm="";
+var sortMode="custom";
+var viewMode="grid";
+
+function saveState(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function showToast(msg){
+  var el=document.getElementById("toast");
+  el.textContent=msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t=setTimeout(function(){el.classList.remove("show")},2300);
+}
+
+/* Render Profile */
+function renderProfile(){
+  var p=state.profile;
+  document.title=p.name+" ("+p.nickname+") — "+p.roles;
+  document.getElementById("navDot").textContent=p.nickname;
+  document.getElementById("navName").textContent=p.name;
+  document.getElementById("heroLoc").textContent=p.location.toUpperCase();
+  document.getElementById("heroName").textContent=p.name;
+  document.getElementById("heroNick").innerHTML="Known as <span class=\"grad-text\"></span>";
+  document.querySelector("#heroNick .grad-text").textContent=p.nickname;
+  document.getElementById("heroSub").textContent=p.heroSub;
+  document.getElementById("toolCount").textContent=String(state.software.length);
+  document.getElementById("linkCount").textContent=String(state.links.length);
+  document.getElementById("footerText").textContent="© 2026 "+p.name+" ("+p.nickname+") · "+p.roles+" · "+p.location;
+
+  var dc=document.getElementById("directContact");
+  dc.innerHTML="";
+  var mail=document.createElement("a"); mail.href="mailto:"+p.email; mail.textContent=p.email;
+  var sep1=document.createElement("span"); sep1.textContent="·";
+  var tel=document.createElement("a"); tel.href="tel:"+p.phone.replace(/[^0-9+]/g,""); tel.textContent=p.phone;
+  var sep2=document.createElement("span"); sep2.textContent="·";
+  var loc=document.createElement("span"); loc.textContent=p.location;
+  dc.append(mail,sep1,tel,sep2,loc);
+
+  var sb=document.getElementById("socialButtons");
+  sb.innerHTML="";
+  var waNum=p.phone.replace(/[^0-9]/g,"");
+  var waBtn=document.createElement("a");
+  waBtn.className="btn btn-primary";
+  waBtn.href="https://wa.me/"+waNum; waBtn.target="_blank"; waBtn.rel="noopener";
+  waBtn.textContent="WhatsApp Direct";
+  var cvBtn=document.createElement("button");
+  cvBtn.type="button"; cvBtn.className="btn btn-secondary"; cvBtn.textContent="Download CV";
+  cvBtn.addEventListener("click",downloadCV);
+  sb.append(waBtn,cvBtn);
+}
+
+/* Render Classic Official App Icons */
+function renderSoftware(){
+  var track=document.getElementById("logoMarqueeTrack");
+  track.innerHTML="";
+  for(var copy=0;copy<2;copy++){
+    state.software.forEach(function(s){
+      var pill=document.createElement("div");
+      pill.className="mq-pill";
+      var img=document.createElement("img");
+      img.src="./logos/"+s.key+".jpg";
+      img.alt=s.name;
+      var label=document.createElement("span");
+      label.textContent=s.name;
+      pill.append(img,label);
+      track.appendChild(pill);
+    });
+  }
+
+  var grid=document.getElementById("swGrid");
+  grid.innerHTML="";
+  var items=state.software.filter(function(s){
+    return currentSwFilter==="all" || s.category===currentSwFilter;
+  });
+  items.forEach(function(s){
+    var tile=document.createElement("div");
+    tile.className="sw-tile";
+    tile.style.setProperty("--sw-col", s.color||"#38bdf8");
+
+    var img=document.createElement("img");
+    img.className="sw-icon-img";
+    img.src="./logos/"+s.key+".jpg";
+    img.alt=s.name+" logo";
+    img.loading="lazy";
+
+    var info=document.createElement("div");
+    info.className="sw-info";
+    var h4=document.createElement("h4"); h4.textContent=s.name;
+    var p=document.createElement("p"); p.textContent=s.role;
+    info.append(h4,p);
+
+    tile.append(img,info);
+    grid.appendChild(tile);
+  });
+
+  var allBtn=document.querySelector('[data-swcat="all"]');
+  if(allBtn) allBtn.textContent="All ("+state.software.length+")";
+}
+
+function buildLinkCard(item, isPreview){
+  var card=document.createElement("div");
+  card.className="link-card"+(item.pinned?" featured":"");
+
+  var bar=document.createElement("div");
+  bar.className="link-accent";
+  if(item.accent) bar.style.background=item.accent;
+  card.appendChild(bar);
+
+  var top=document.createElement("div");
+  top.className="link-top";
+
+  var idWrap=document.createElement("div");
+  idWrap.className="link-id";
+
+  var ico=document.createElement("div");
+  ico.className="link-ico";
+  if(item.icon){
+    ico.textContent=item.icon;
+  }else{
+    var dom=getDomain(item.url);
+    if(dom && dom!=="link"){
+      var fav=document.createElement("img");
+      fav.src="https://www.google.com/s2/favicons?domain="+encodeURIComponent(dom)+"&sz=64";
+      fav.alt="";
+      fav.onerror=function(){ico.textContent="🔗";};
+      ico.appendChild(fav);
+    }else{
+      ico.textContent="🔗";
+    }
+  }
+
+  var tWrap=document.createElement("div");
+  tWrap.className="link-title-wrap";
+  var h3=document.createElement("h3"); h3.textContent=item.title||"Untitled Link";
+  var domEl=document.createElement("div"); domEl.className="link-domain"; domEl.textContent=getDomain(item.url);
+  tWrap.append(h3,domEl);
+  idWrap.append(ico,tWrap);
+  top.appendChild(idWrap);
+
+  if(item.pinned){
+    var pin=document.createElement("span");
+    pin.className="link-pin";
+    pin.textContent="★ PINNED";
+    top.appendChild(pin);
+  }
+  card.appendChild(top);
+
+  var desc=document.createElement("p");
+  desc.className="link-desc";
+  desc.textContent=item.desc||"Website or project link.";
+  card.appendChild(desc);
+
+  var foot=document.createElement("div");
+  foot.className="link-foot";
+  var tags=document.createElement("div");
+  tags.className="link-tags";
+  (item.tools||[]).slice(0,3).forEach(function(t){
+    var sp=document.createElement("span"); sp.textContent=t; tags.appendChild(sp);
+  });
+
+  var btns=document.createElement("div");
+  btns.className="link-btns";
+  var copyBtn=document.createElement("button");
+  copyBtn.type="button"; copyBtn.className="lc-btn"; copyBtn.textContent="Copy";
+  if(!isPreview){
+    copyBtn.addEventListener("click",function(){
+      if(navigator.clipboard){
+        navigator.clipboard.writeText(safeUrl(item.url)).then(function(){
+          copyBtn.textContent="Copied!";
+          setTimeout(function(){copyBtn.textContent="Copy"},1400);
+        });
+      }
+    });
+  }
+  var goBtn=document.createElement("a");
+  goBtn.className="lc-btn go";
+  goBtn.href=isPreview?"#":safeUrl(item.url);
+  if(!isPreview){goBtn.target="_blank";goBtn.rel="noopener";}
+  goBtn.textContent="Open ↗";
+
+  btns.append(copyBtn,goBtn);
+  foot.append(tags,btns);
+  card.appendChild(foot);
+  return card;
+}
+
+function renderLinks(){
+  var grid=document.getElementById("workGrid");
+  grid.className="work-grid"+(viewMode==="list"?" list-mode":"");
+  grid.innerHTML="";
+
+  var list=state.links.filter(function(item){
+    if(currentWorkFilter==="Pinned" && !item.pinned) return false;
+    if(currentWorkFilter!=="all" && currentWorkFilter!=="Pinned" && item.category!==currentWorkFilter) return false;
+    if(searchTerm){
+      var q=searchTerm.toLowerCase();
+      var hay=(item.title+" "+item.url+" "+item.desc+" "+(item.tools||[]).join(" ")).toLowerCase();
+      if(hay.indexOf(q)===-1) return false;
+    }
+    return true;
+  });
+
+  if(sortMode==="custom"){
+    list.sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0);});
+  }else if(sortMode==="newest"){
+    list.sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});
+  }else if(sortMode==="az"){
+    list.sort(function(a,b){return (a.title||"").localeCompare(b.title||"");});
+  }else if(sortMode==="category"){
+    list.sort(function(a,b){return (a.category||"").localeCompare(b.category||"");});
+  }
+
+  if(!list.length){
+    var empty=document.createElement("div");
+    empty.className="hub-empty";
+    var eh3=document.createElement("h3");
+    eh3.textContent=state.links.length?"No matching links found":"Your Link Hub is clean & ready";
+    var ep=document.createElement("p");
+    ep.textContent=state.links.length
+      ? "Try clearing your search or switching the category filter."
+      : "No pre-filled links cluttering your site. Open the Link Studio to publish & sort your websites and projects.";
+    var ebtn=document.createElement("button");
+    ebtn.type="button"; ebtn.className="btn btn-primary";
+    ebtn.textContent=state.links.length?"Reset Filters":"+ Add First Link";
+    ebtn.addEventListener("click",function(){
+      if(state.links.length){
+        searchTerm="";document.getElementById("hubSearchInput").value="";
+        currentWorkFilter="all";
+        document.querySelectorAll("#workFilterBar .f-btn").forEach(function(b){b.classList.toggle("active",b.dataset.wcat==="all")});
+        renderLinks();
+      }else{
+        openAdmin("links");
+      }
+    });
+    empty.append(eh3,ep,ebtn);
+    grid.appendChild(empty);
+    return;
+  }
+
+  list.forEach(function(item){
+    grid.appendChild(buildLinkCard(item,false));
+  });
+}
+
+function downloadCV(){
+  var p=state.profile;
+  var txt=p.name+" ("+p.nickname+")\n"+p.roles+"\nPhone: "+p.phone+"\nEmail: "+p.email+"\nLocation: "+p.location+"\n\nSOFTWARE STACK\n"+state.software.map(function(s){return "• "+s.name+" — "+s.role}).join("\n")+"\n\nLINKS\n"+state.links.map(function(l){return "• "+l.title+": "+l.url}).join("\n")+"\n";
+  var blob=new Blob([txt],{type:"text/plain;charset=utf-8"});
+  var u=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=u;a.download="Avinash_V_ATK_CV.txt";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
+}
+
+/* Smooth GPU Scroll Bar */
+var barEl=document.getElementById("scrollBar"),scrollPending=false;
+addEventListener("scroll",function(){
+  if(scrollPending) return;
+  scrollPending=true;
+  requestAnimationFrame(function(){
+    var ratio=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
+    barEl.style.transform="scaleX("+Math.min(1,Math.max(0,ratio))+")";
+    scrollPending=false;
+  });
+},{passive:true});
+
+/* ================= ONLY EYES MOVE ON POINTER (DESKTOP & TOUCH) ================= */
+var irisL=document.getElementById("irisLeft");
+var irisR=document.getElementById("irisRight");
+var charStage=document.getElementById("charStage");
+var eyePending=false,lastMouseX=innerWidth/2,lastMouseY=innerHeight/2;
+
+function updateEyes(){
+  eyePending=false;
+  if(document.hidden) return;
+  var rect=charStage.getBoundingClientRect();
+  if(rect.bottom<0 || rect.top>innerHeight) return;
+
+  var faceX=rect.left+rect.width*0.5;
+  var faceY=rect.top+rect.height*0.44;
+
+  var normX=Math.max(-1,Math.min(1,(lastMouseX-faceX)/(innerWidth*0.4)));
+  var normY=Math.max(-1,Math.min(1,(lastMouseY-faceY)/(innerHeight*0.4)));
+
+  var moveX=(normX*7.5).toFixed(2);
+  var moveY=(normY*3.0).toFixed(2);
+  var tEye="translate3d("+moveX+"px,"+moveY+"px,0)";
+  irisL.style.transform=tEye;
+  irisR.style.transform=tEye;
+}
+
+function queueEyeMove(x,y){
+  lastMouseX=x;
+  lastMouseY=y;
+  if(!eyePending){
+    eyePending=true;
+    requestAnimationFrame(updateEyes);
+  }
+}
+
+if(fine){
+  addEventListener("mousemove",function(e){queueEyeMove(e.clientX,e.clientY);},{passive:true});
+}
+addEventListener("touchstart",function(e){
+  if(e.touches && e.touches[0]) queueEyeMove(e.touches[0].clientX,e.touches[0].clientY);
+},{passive:true});
+
+/* Intersection Reveal */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.06});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+
+/* Hub Controls */
+document.getElementById("hubSearchInput").addEventListener("input",function(e){
+  searchTerm=e.target.value.trim();
+  renderLinks();
+});
+document.getElementById("hubSortSelect").addEventListener("change",function(e){
+  sortMode=e.target.value;
+  renderLinks();
+});
+document.getElementById("hubViewSelect").addEventListener("change",function(e){
+  viewMode=e.target.value;
+  renderLinks();
+});
+document.getElementById("swFilterBar").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-swcat]"); if(!btn) return;
+  currentSwFilter=btn.dataset.swcat;
+  this.querySelectorAll(".f-btn").forEach(function(b){b.classList.toggle("active",b===btn)});
+  renderSoftware();
+});
+document.getElementById("workFilterBar").addEventListener("click",function(e){
+  var btn=e.target.closest("[data-wcat]"); if(!btn) return;
+  currentWorkFilter=btn.dataset.wcat;
+  this.querySelectorAll("[data-wcat]").forEach(function(b){b.classList.toggle("active",b===btn)});
+  renderLinks();
+});
+
+/* ================= ADMIN LINK STUDIO ================= */
+var modal=document.getElementById("adminModal");
+var loginView=document.getElementById("adminLoginView");
+var dashView=document.getElementById("adminDashView");
+var isUnlocked=sessionStorage.getItem("atk_admin_ok")==="1";
+
+function openAdmin(targetTab){
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden","false");
+  if(isUnlocked){
+    loginView.style.display="none";
+    dashView.style.display="block";
+    populateAdmin();
+    if(targetTab) switchTab(targetTab);
+  }else{
+    loginView.style.display="block";
+    dashView.style.display="none";
+    document.getElementById("loginErr").textContent="";
+    setTimeout(function(){document.getElementById("adminPassInput").focus()},60);
+  }
+}
+function closeAdmin(){
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden","true");
+}
+
+document.getElementById("openAdminBtn").addEventListener("click",function(){openAdmin("links")});
+document.getElementById("heroAdminBtn").addEventListener("click",function(){openAdmin("links")});
+document.getElementById("quickAddBtn").addEventListener("click",function(){openAdmin("links")});
+document.getElementById("footerAdminBtn").addEventListener("click",function(){openAdmin("links")});
+document.getElementById("closeAdminBtn").addEventListener("click",closeAdmin);
+modal.addEventListener("click",function(e){if(e.target===modal) closeAdmin()});
+if(location.hash==="#admin") openAdmin("links");
+
+function tryLogin(){
+  var val=document.getElementById("adminPassInput").value;
+  if(val===state.password){
+    isUnlocked=true;
+    sessionStorage.setItem("atk_admin_ok","1");
+    loginView.style.display="none";
+    dashView.style.display="block";
+    populateAdmin();
+    showToast("Link Studio Unlocked!");
+  }else{
+    document.getElementById("loginErr").textContent="Incorrect password. Try again.";
+  }
+}
+document.getElementById("loginSubmitBtn").addEventListener("click",tryLogin);
+document.getElementById("adminPassInput").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();tryLogin();}});
+
+function switchTab(name){
+  document.querySelectorAll(".tab-btn").forEach(function(b){b.classList.toggle("active",b.dataset.tab===name)});
+  document.querySelectorAll(".tab-pane").forEach(function(p){p.classList.toggle("active",p.id==="tab-"+name)});
+}
+document.querySelectorAll(".tab-btn").forEach(function(b){
+  b.addEventListener("click",function(){switchTab(b.dataset.tab)});
+});
+
+function updateLivePreview(){
+  var prev=document.getElementById("liveLinkPreview");
+  prev.innerHTML="";
+  var obj={
+    title: document.getElementById("linkTitle").value.trim() || "My Website Title",
+    url: document.getElementById("linkUrl").value.trim() || "https://example.com",
+    category: document.getElementById("linkCat").value,
+    icon: document.getElementById("linkIcon").value.trim(),
+    tools: document.getElementById("linkTools").value.split(",").map(function(s){return s.trim()}).filter(Boolean),
+    accent: document.getElementById("linkAccent").value,
+    desc: document.getElementById("linkDesc").value.trim() || "Your link description preview appears here.",
+    pinned: document.getElementById("linkPinned").checked
+  };
+  prev.appendChild(buildLinkCard(obj,true));
+}
+["linkTitle","linkUrl","linkCat","linkIcon","linkTools","linkAccent","linkDesc","linkPinned"].forEach(function(id){
+  document.getElementById(id).addEventListener("input",updateLivePreview);
+  document.getElementById(id).addEventListener("change",updateLivePreview);
+});
+
+function populateAdmin(){
+  var p=state.profile;
+  document.getElementById("profName").value=p.name||"";
+  document.getElementById("profNick").value=p.nickname||"";
+  document.getElementById("profRoles").value=p.roles||"";
+  document.getElementById("profLoc").value=p.location||"";
+  document.getElementById("profEmail").value=p.email||"";
+  document.getElementById("profPhone").value=p.phone||"";
+  document.getElementById("profPass").value=state.password||"Atkpunnala166";
+  document.getElementById("profSub").value=p.heroSub||"";
+  renderAdminLinks();
+  updateLivePreview();
+}
+
+function renderAdminLinks(){
+  document.getElementById("adminLinksCount").textContent=String(state.links.length);
+  var list=document.getElementById("adminLinksList");
+  list.innerHTML="";
+  if(!state.links.length){
+    var msg=document.createElement("p");
+    msg.style.color="var(--mut)";msg.style.fontSize="13.5px";
+    msg.textContent="No links added yet. Use the form above to publish your first website or app link!";
+    list.appendChild(msg);
+    return;
+  }
+  state.links.forEach(function(item,idx){
+    var row=document.createElement("div");
+    row.className="list-row";
+    var info=document.createElement("div");
+    var st=document.createElement("strong");
+    st.textContent=(item.pinned?"★ ":"")+item.title+" ("+item.category+")";
+    var sm=document.createElement("small"); sm.textContent=item.url;
+    info.append(st,sm);
+
+    var btns=document.createElement("div"); btns.className="row-btns";
+    var up=document.createElement("button"); up.type="button"; up.className="abtn sec"; up.textContent="↑";
+    up.onclick=function(){if(idx>0){var t=state.links[idx-1];state.links[idx-1]=state.links[idx];state.links[idx]=t;saveState();renderLinks();renderAdminLinks();}};
+
+    var dn=document.createElement("button"); dn.type="button"; dn.className="abtn sec"; dn.textContent="↓";
+    dn.onclick=function(){if(idx<state.links.length-1){var t=state.links[idx+1];state.links[idx+1]=state.links[idx];state.links[idx]=t;saveState();renderLinks();renderAdminLinks();}};
+
+    var edit=document.createElement("button"); edit.type="button"; edit.className="abtn sec"; edit.textContent="Edit";
+    edit.onclick=function(){
+      document.getElementById("editLinkId").value=item.id;
+      document.getElementById("linkTitle").value=item.title;
+      document.getElementById("linkUrl").value=item.url;
+      document.getElementById("linkCat").value=item.category;
+      document.getElementById("linkIcon").value=item.icon||"";
+      document.getElementById("linkTools").value=(item.tools||[]).join(", ");
+      document.getElementById("linkAccent").value=item.accent||"linear-gradient(90deg,#38bdf8,#818cf8)";
+      document.getElementById("linkDesc").value=item.desc||"";
+      document.getElementById("linkPinned").checked=!!item.pinned;
+      document.getElementById("saveLinkBtn").textContent="Update Link";
+      document.getElementById("cancelEditLinkBtn").style.display="inline-block";
+      updateLivePreview();
+    };
+
+    var del=document.createElement("button"); del.type="button"; del.className="abtn del"; del.textContent="Delete";
+    del.onclick=function(){
+      state.links=state.links.filter(function(x){return x.id!==item.id});
+      saveState();renderLinks();renderProfile();renderAdminLinks();showToast("Link removed");
+    };
+
+    btns.append(up,dn,edit,del);
+    row.append(info,btns);
+    list.appendChild(row);
+  });
+}
+
+document.getElementById("sortAzBtn").addEventListener("click",function(){
+  state.links.sort(function(a,b){return (a.title||"").localeCompare(b.title||"");});
+  saveState();renderLinks();renderAdminLinks();showToast("Sorted A → Z");
+});
+document.getElementById("sortPinBtn").addEventListener("click",function(){
+  state.links.sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0);});
+  saveState();renderLinks();renderAdminLinks();showToast("Pinned links moved to top");
+});
+
+function resetLinkForm(){
+  document.getElementById("linkForm").reset();
+  document.getElementById("editLinkId").value="";
+  document.getElementById("saveLinkBtn").textContent="+ Publish Link";
+  document.getElementById("cancelEditLinkBtn").style.display="none";
+  updateLivePreview();
+}
+document.getElementById("cancelEditLinkBtn").addEventListener("click",resetLinkForm);
+
+document.getElementById("linkForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var editId=document.getElementById("editLinkId").value;
+  var obj={
+    id: editId || "link-"+Date.now(),
+    title: document.getElementById("linkTitle").value.trim(),
+    url: document.getElementById("linkUrl").value.trim(),
+    category: document.getElementById("linkCat").value,
+    icon: document.getElementById("linkIcon").value.trim(),
+    tools: document.getElementById("linkTools").value.split(",").map(function(s){return s.trim()}).filter(Boolean),
+    accent: document.getElementById("linkAccent").value,
+    desc: document.getElementById("linkDesc").value.trim(),
+    pinned: document.getElementById("linkPinned").checked,
+    createdAt: Date.now()
+  };
+  if(editId){
+    state.links=state.links.map(function(x){return x.id===editId?Object.assign({},x,obj,{createdAt:x.createdAt||Date.now()}):x});
+    showToast("Link updated!");
+  }else{
+    state.links.unshift(obj);
+    showToast("Link published!");
+  }
+  saveState();renderLinks();renderProfile();renderAdminLinks();resetLinkForm();
+});
+
+document.getElementById("profileForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  state.profile.name=document.getElementById("profName").value.trim();
+  state.profile.nickname=document.getElementById("profNick").value.trim();
+  state.profile.roles=document.getElementById("profRoles").value.trim();
+  state.profile.location=document.getElementById("profLoc").value.trim();
+  state.profile.email=document.getElementById("profEmail").value.trim();
+  state.profile.phone=document.getElementById("profPhone").value.trim();
+  state.profile.heroSub=document.getElementById("profSub").value.trim();
+  var np=document.getElementById("profPass").value.trim();
+  if(np) state.password=np;
+  saveState();renderProfile();showToast("Profile updated!");
+});
+
+document.getElementById("exportHtmlBtn").addEventListener("click",function(){
+  var clone=document.documentElement.cloneNode(true);
+  var seedNode=clone.querySelector("#atk-seed");
+  seedNode.textContent="\n"+JSON.stringify(state,null,2)+"\n";
+  var md=clone.querySelector("#adminModal"); if(md) md.classList.remove("open");
+  clone.querySelectorAll(".reveal.in").forEach(function(r){r.classList.remove("in");});
+  ["logoMarqueeTrack","swGrid","workGrid","directContact","socialButtons","adminLinksList","liveLinkPreview"].forEach(function(id){
+    var node=clone.querySelector("#"+id); if(node) node.innerHTML="";
+  });
+  var html="<!DOCTYPE html>\n"+clone.outerHTML;
+  var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  var u=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=u;a.download="index.html";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
+  showToast("Updated index.html downloaded!");
+});
+
+document.getElementById("exportJsonBtn").addEventListener("click",function(){
+  var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  var u=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=u;a.download="atk-links-backup.json";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(u);
+});
+
+document.getElementById("importJsonBtn").addEventListener("click",function(){
+  document.getElementById("importFileInput").click();
+});
+document.getElementById("importFileInput").addEventListener("change",function(e){
+  var file=e.target.files[0]; if(!file) return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(reader.result);
+      if(data && data.profile && Array.isArray(data.links)){
+        state.profile=Object.assign({},state.profile,data.profile);
+        state.links=data.links;
+        if(data.password) state.password=data.password;
+        saveState();renderProfile();renderLinks();populateAdmin();
+        showToast("Backup imported!");
+      }
+    }catch(err){alert("Invalid JSON backup file.");}
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById("resetDataBtn").addEventListener("click",function(){
+  if(confirm("Clear all saved links and reset settings to default?")){
+    localStorage.removeItem(STORAGE_KEY);
+    state=getSeed();
+    renderProfile();renderLinks();populateAdmin();
+    showToast("Cleared & reset");
+  }
+});
+
+/* Initial Render */
+renderProfile();
+renderSoftware();
+renderLinks();
+})();
+</script>
+</body>
+</html>
